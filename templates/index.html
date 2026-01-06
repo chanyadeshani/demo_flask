@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Today's Wild Menu</h2>
+
+    {% if coffees|length < 1 %}
+        <p>No coffees yet. The jungle is quiet...</p>
+    {% else %}
+        {% for coffee in coffees %}
+            <div class="coffee-card">
+                <h3>{{ coffee.name }} <span class="wild-badge">Wildness: {{ coffee.wild_factor }}/10</span></h3>
+                <p>{{ coffee.description }}</p>
+                <p><strong>Price:</strong> ${{ coffee.price }}</p>
+                <a href="/delete/{{ coffee.id }}"><button>Delete</button></a>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

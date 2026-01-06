@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Add a New Concoction</h2>
+    <form action="/add" method="POST">
+        <p>
+            <label>Name:</label><br>
+            <input type="text" name="name" required placeholder="e.g. Tiger Espresso">
+        </p>
+        <p>
+            <label>Description:</label><br>
+            <input type="text" name="description" required placeholder="Contains real roar">
+        </p>
+        <p>
+            <label>Price ($):</label><br>
+            <input type="number" step="0.01" name="price" required>
+        </p>
+        <p>
+            <label>Wild Factor (1-10):</label><br>
+            <input type="number" name="wild_factor" min="1" max="10" value="5">
+        </p>
+        <button type="submit" style="background-color: #388e3c;">Add to Menu</button>
+    </form>
+{% endblock %}
